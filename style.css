@@ -1,0 +1,285 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+  color: #222222;
+}
+
+.header {
+  background-color: rgb(127, 14, 4);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.blue-header {
+  background-color: #05366e;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header p {
+  margin: 5px 0 10px 0;
+}
+
+.top-btn {
+  background-color: white;
+  color: black;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.menu-tabs {
+  background-color: white;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid rgb(204, 204, 204);
+}
+
+.tab {
+  padding: 8px 15px;
+  margin: 3px;
+  border: 1px solid #bbbbbb;
+  background-color: #eeeeee;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.active {
+  background-color: green;
+  color: white;
+  border-color: green;
+}
+
+.main-box {
+  max-width: 1000px;
+  margin: 15px auto;
+  padding: 0 12px;
+}
+
+.hide {
+  display: none;
+}
+
+.welcome {
+  background-color: white;
+  padding: 18px;
+  border-left: 5px solid green;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.white-box {
+  background-color: white;
+  padding: 15px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.green-btn {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.gray-btn {
+  background-color: gray;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.red-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.small-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  margin: 2px;
+}
+
+.days {
+  margin-bottom: 10px;
+}
+
+.day-btn {
+  padding: 6px 10px;
+  margin: 2px;
+  border: 1px solid #999999;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.filters {
+  background-color: white;
+  padding: 10px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.special-card {
+  background-color: #fffde7;
+  border: 2px solid orange;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: white;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+
+.veg { background-color: green; }
+.nonveg { background-color: red; }
+.special { background-color: orange; }
+.dessert { background-color: purple; }
+.pending { background-color: orange; }
+.reviewed { background-color: rgb(21, 101, 192); }
+.resolved { background-color: green; }
+
+.star-btn {
+  padding: 4px 7px;
+  margin: 2px;
+  cursor: pointer;
+  border: 1px solid #999999;
+  background-color: #f9f9f9;
+  border-radius: 3px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 12px;
+  background-color: #dddddd;
+  border-radius: 6px;
+  margin: 4px 0;
+}
+
+.bar-fill {
+  height: 12px;
+  background-color: green;
+  border-radius: 6px;
+}
+
+input[type="text"],
+select,
+textarea {
+  padding: 7px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+.msg {
+  color: green;
+  font-weight: bold;
+}
+
+.yellow-note {
+  background-color: #fff8e1;
+  border: 1px solid orange;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.stat-box {
+  background-color: #f7f7f7;
+  border: 1px solid #cccccc;
+  padding: 12px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #cccccc;
+  padding: 8px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.fb-card {
+  background-color: #fafafa;
+  border: 1px solid #cccccc;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.nutrition-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  background-color: #f7f7f7;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #333333;
+}
+
+.nutrition-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+@media (max-width: 768px) {
+  .grid, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

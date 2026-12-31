@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HallBite - Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>HallBite</h1>
+    <p>Smart Hostel Mess App</p>
+    <a href="admin.html" class="top-btn">Admin Page</a>
+  </div>
+
+  <div class="menu-tabs">
+    <button onclick="openTab('home')" id="btn-home" class="tab active">Home</button>
+    <button onclick="openTab('menu')" id="btn-menu" class="tab">Mess Menu</button>
+    <button onclick="openTab('rating')" id="btn-rating" class="tab">Food-O-Meter</button>
+    <button onclick="openTab('community')" id="btn-community" class="tab">Community</button>
+  </div>
+
+  <div class="main-box">
+
+    <div id="home-page">
+      <div class="welcome">
+        <h2>Welcome Student!</h2>
+        <p id="today-text">Check today's mess food, rate dishes, and vote in polls.</p>
+        <button onclick="openTab('menu')" class="green-btn">Go To Mess Menu</button>
+      </div>
+
+      <h3>Today's Special Meal</h3>
+      <div id="home-special" class="grid"></div>
+
+      <h3>Top Rated Dishes</h3>
+      <div id="home-top" class="grid"></div>
+
+      <h3>Ongoing Polls</h3>
+      <div id="home-polls" class="grid-2"></div>
+    </div>
+
+    <div id="menu-page" class="hide">
+      <h2>Weekly Mess Menu</h2>
+
+      <div class="days">
+        <button onclick="pickDay('Monday')" class="day-btn">Monday</button>
+        <button onclick="pickDay('Tuesday')" class="day-btn">Tuesday</button>
+        <button onclick="pickDay('Wednesday')" class="day-btn">Wednesday</button>
+        <button onclick="pickDay('Thursday')" class="day-btn">Thursday</button>
+        <button onclick="pickDay('Friday')" class="day-btn">Friday</button>
+        <button onclick="pickDay('Saturday')" class="day-btn">Saturday</button>
+        <button onclick="pickDay('Sunday')" class="day-btn">Sunday</button>
+        <button onclick="pickDay('All')" class="day-btn">All Days</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="search-box" placeholder="Search food (e.g. Pasta)..." onkeyup="showMenu()">
+        <select id="day-filter" onchange="showMenu()">
+          <option value="All">All Days</option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+        <select id="meal-filter" onchange="showMenu()">
+          <option value="All">All Meals</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Dinner">Dinner</option>
+        </select>
+        <select id="type-filter" onchange="showMenu()">
+          <option value="All">All Types</option>
+          <option value="Veg">Veg</option>
+          <option value="Non-Veg">Non-Veg</option>
+          <option value="Special">Special</option>
+          <option value="Dessert">Dessert</option>
+        </select>
+        <button onclick="clearFilters()" class="gray-btn">Reset</button>
+      </div>
+
+      <div id="menu-list"></div>
+    </div>
+
+    <div id="rating-page" class="hide">
+      <h2>Food-O-Meter (Rate Dishes)</h2>
+      <div id="rating-summary" class="grid"></div>
+      <h3>Click Stars to Rate</h3>
+      <div id="rating-cards" class="grid"></div>
+    </div>
+
+    <div id="community-page" class="hide">
+      <h2>The Great Mess Poll</h2>
+      <div id="poll-area" class="grid-2"></div>
+
+      <div class="white-box">
+        <h2>Give Feedback</h2>
+        <form onsubmit="sendFeedback(event)">
+          <label>Category:</label><br>
+          <select id="fb-cat">
+            <option value="Food Quality">Food Quality</option>
+            <option value="Variety">Variety</option>
+            <option value="Hygiene">Hygiene</option>
+            <option value="Service">Service</option>
+            <option value="Other">Other</option>
+          </select><br><br>
+
+          <input type="checkbox" id="fb-anon" checked onclick="hideOrShowName()">
+          <label>Keep me Anonymous</label><br><br>
+
+          <div id="name-box" class="hide">
+            <label>Your Name:</label><br>
+            <input type="text" id="fb-user" placeholder="Write your name"><br><br>
+          </div>
+
+          <label>Your Message:</label><br>
+          <textarea id="fb-msg" rows="3" placeholder="Write your suggestion..." required></textarea><br><br>
+
+          <button type="submit" class="green-btn">Submit Feedback</button>
+          <p id="fb-done" class="msg"></p>
+        </form>
+      </div>
+
+      <h3>Feedback Board</h3>
+      <div id="feedback-board"></div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

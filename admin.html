@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HallBite - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header blue-header">
+    <h1>HallBite Admin</h1>
+    <p>Manage Menu, Feedback & Polls</p>
+    <a href="index.html" class="top-btn">Student Page</a>
+  </div>
+
+  <div class="main-box">
+
+    <div class="white-box">
+      <h2>Dashboard Stats</h2>
+      <div id="stats-area" class="grid"></div>
+      <div id="popular-box" class="yellow-note"></div>
+    </div>
+
+    <div class="white-box">
+      <h2>Add or Edit Dish</h2>
+      <form onsubmit="saveFood(event)">
+        <input type="hidden" id="edit-id">
+
+        <label>Dish Name:</label><br>
+        <input type="text" id="f-name" placeholder="e.g. Pasta" required><br><br>
+
+        <label>Day:</label><br>
+        <select id="f-day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select><br><br>
+
+        <label>Meal:</label><br>
+        <select id="f-meal">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Dinner">Dinner</option>
+        </select><br><br>
+
+        <label>Category:</label><br>
+        <select id="f-cat">
+          <option value="Veg">Veg</option>
+          <option value="Non-Veg">Non-Veg</option>
+          <option value="Special">Special</option>
+          <option value="Dessert">Dessert</option>
+        </select><br><br>
+
+        <label>Description:</label><br>
+        <textarea id="f-desc" rows="2" placeholder="Small details..." required></textarea><br><br>
+
+        <input type="checkbox" id="f-special"> <label>Special Dish</label>
+        <input type="checkbox" id="f-today"> <label>Today's Highlight</label><br><br>
+
+        <div class="nutrition-inputs">
+  <div>
+    <label for="f-cal">Calories (kcal)</label>
+    <input type="number" id="f-cal" min="0" placeholder="Optional">
+  </div>
+  <div>
+    <label for="f-protein">Protein (g)</label>
+    <input type="number" id="f-protein" min="0" placeholder="Optional">
+  </div>
+  <div>
+    <label for="f-carbs">Carbs (g)</label>
+    <input type="number" id="f-carbs" min="0" placeholder="Optional">
+  </div>
+  <div>
+    <label for="f-fat">Fat (g)</label>
+    <input type="number" id="f-fat" min="0" placeholder="Optional">
+  </div>
+</div>
+
+        <button type="submit" id="save-btn" class="green-btn">Add Dish</button>
+        <button type="button" onclick="resetForm()" class="gray-btn">Clear</button>
+        <p id="food-msg" class="msg"></p>
+      </form>
+
+      <h3>All Dishes</h3>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Day</th>
+              <th>Meal</th>
+              <th>Type</th>
+              <th>Rating</th>
+              <th>Nutrition</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-food-list"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="white-box">
+      <h2>Feedback Trends & List</h2>
+      <div id="trend-area"></div>
+      <div id="admin-fb-list"></div>
+    </div>
+
+    <div class="white-box">
+      <h2>Create New Poll</h2>
+      <form onsubmit="makePoll(event)">
+        <label>Question:</label><br>
+        <input type="text" id="p-q" placeholder="e.g. Sunday special dinner?" required><br><br>
+
+        <label>Options :</label><br>
+        <input type="text" id="p-opts" placeholder="Biryani, Paneer, Pasta" required><br><br>
+
+        <button type="submit" class="green-btn">Create Poll</button>
+        <p id="poll-msg" class="msg"></p>
+      </form>
+
+      <h3>All Polls</h3>
+      <div id="admin-poll-list" class="grid-2"></div>
+    </div>
+
+  </div>
+
+  <!-- data.js MUST come first -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
